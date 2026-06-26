@@ -1,0 +1,48 @@
+// services/api.ts
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
+
+export const api = createApi({
+  reducerPath: "api",
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["User","Employee","Dashboard",
+    "Employees",
+    "EmployeePermissions",
+    "EmployeeList",
+    "EmployeeDetails", 
+    "UserExists","Department",
+    "Departments","Profile", "AuditLog", 
+    "Permissions", "Position",
+    "Positions", "PositionPermissions",
+"Feedback360Form", "Feedback360FormVersion", "Feedback360FormVersions",
+"ScoreInterpretation","RatingScale",
+"Feedback360Cycle", "Feedback360Cycles", "Providers","Feedback360Provider",
+"Feedback360Result",
+"Notification",
+"ScheduledNotification",
+"Formula","PasswordReset",
+"DefaultReminderSettings",
+"AppraisalForm",
+"AppraisalCycle",
+"AppraisalAssignment",
+"SelfAssessmentTemplate","SelfAssessmentResponse",
+"TeamMembers","Cycles",
+    "EmployeeKpis", "modulePermissions",
+    "LockStatus",
+    "LockHistory",
+    "CycleStatus",
+    "Departments",
+    "EmployeesFilter","AppraisalResponse", "Performance",
+"FeedbackTemplate","Feedback","ManagerList","DepartmentList",'DepartmentKpi',
+"Report","CycleOptions",
+// reports
+"HighLowPerformerReport",
+    "HighLowCycles",
+    "PromotionRecommendations",
+    "PromotionCycles",
+    "PromotionSummary",
+  ],
+  endpoints: () => ({}),
+  // This adds more context to traces
+  keepUnusedDataFor: 60,
+});

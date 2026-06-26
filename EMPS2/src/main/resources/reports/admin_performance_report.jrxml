@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 6.20.1  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="AdminPerformanceReport" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="034f6fb9-4bac-43f8-95a5-741e4f3e65fd">
+	<parameter name="EMPLOYEE_ID" class="java.lang.String"/>
+	<parameter name="EMPLOYEE_NAME" class="java.lang.String"/>
+	<parameter name="DEPARTMENT" class="java.lang.String"/>
+	<parameter name="POSITION" class="java.lang.String"/>
+	<parameter name="KPI_SCORE" class="java.lang.String"/>
+	<parameter name="APPRAISAL_SCORE" class="java.lang.String"/>
+	<parameter name="FEEDBACK_360_SCORE" class="java.lang.String"/>
+	<parameter name="PIP_STATUS" class="java.lang.String"/>
+	<parameter name="PIP_DISPLAY" class="java.lang.String"/>
+	<parameter name="AVG_SCORE" class="java.lang.String"/>
+	<parameter name="GENERATED_DATE" class="java.lang.String"/>
+	<parameter name="TOTAL_RECORDS" class="java.lang.String"/>
+	<field name="employeeId" class="java.lang.Long"/>
+	<field name="employeeName" class="java.lang.String"/>
+	<field name="department" class="java.lang.String"/>
+	<field name="position" class="java.lang.String"/>
+	<field name="kpiScore" class="java.math.BigDecimal"/>
+	<field name="appraisalScore" class="java.math.BigDecimal"/>
+	<field name="feedback360Score" class="java.math.BigDecimal"/>
+	<field name="pipDisplay" class="java.lang.String"/>
+	<field name="avgScore" class="java.math.BigDecimal"/>
+	<title>
+		<band height="80">
+			<rectangle radius="4">
+				<reportElement x="0" y="0" width="802" height="70" forecolor="#044F76" backcolor="#044F76" uuid="306edf5d-20f0-41d3-ab15-1ca3daa8a61e"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="10" width="802" height="25" forecolor="#FFFFFF" uuid="731f88fa-b801-4766-8233-c05e578edd62"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PERFORMANCE SUMMARY REPORT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="38" width="802" height="15" forecolor="#E0E0E0" uuid="d51f8463-dc54-429a-90d0-fc80b5cf0126"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[ACE Data Systems Ltd. - Performance Management System]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="15" y="56" width="85" height="12" forecolor="#CCCCCC" uuid="983d7c86-46e9-413d-b2e1-9808c4ae4dd7"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[Generated Date:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="56" width="200" height="12" forecolor="#CCCCCC" uuid="cb923a79-292b-45d8-8e0c-29cc2df7fc94"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{GENERATED_DATE}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="600" y="56" width="90" height="12" forecolor="#CCCCCC" uuid="acd11772-2481-404f-9878-86dcef898ac8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[Total Records:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="695" y="56" width="100" height="12" forecolor="#CCCCCC" uuid="3c26018a-391c-4f9f-8f91-eff1d1669bc2"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TOTAL_RECORDS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="30">
+			<rectangle>
+				<reportElement x="0" y="0" width="802" height="28" forecolor="#1F4E79" backcolor="#1F4E79" uuid="f4f22d33-b4a9-496c-ba03-b447e06a1301"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="5" y="0" width="70" height="28" forecolor="#FFFFFF" uuid="4bfdfced-129d-4466-8a6c-00e9744a4d10"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Employee ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="85" y="0" width="120" height="28" forecolor="#FFFFFF" uuid="61019b24-7b2f-4aa7-85a0-44b2ad50ed60"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Employee Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="215" y="0" width="100" height="28" forecolor="#FFFFFF" uuid="5c3c105a-d043-44ef-971f-4d5e95792a4a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Department]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="325" y="0" width="100" height="28" forecolor="#FFFFFF" uuid="a30fd47b-336a-4ef3-98a1-cb7eb4e56815"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Position]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="435" y="0" width="60" height="28" forecolor="#FFFFFF" uuid="6762ae80-bdb6-4c55-b4ef-b062ef267646"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[KPI %]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="505" y="0" width="60" height="28" forecolor="#FFFFFF" uuid="2593776c-69ae-4486-b3b0-a68378098568"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Appraisal %]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="575" y="0" width="60" height="28" forecolor="#FFFFFF" uuid="bf1d53c5-e0d9-4468-abb4-2ef5add8f547"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[360 %]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="645" y="0" width="80" height="28" forecolor="#FFFFFF" uuid="3308f394-15ba-4566-b1d7-c2c19f7a7865"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PIP Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="735" y="0" width="62" height="28" forecolor="#FFFFFF" uuid="692d445e-9b22-4f8f-9282-905f1d4227c3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avg Score %]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="28" width="802" height="1" forecolor="#FFFFFF" uuid="c71f4868-ae5c-4814-9802-101cf4c50fa7"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Prevent">
+			<rectangle>
+				<reportElement stretchType="ContainerHeight" x="0" y="0" width="802" height="22" uuid="97c1517f-2730-4f50-94f1-0f2f0a60fcd5">
+					<printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="5" y="2" width="70" height="18" uuid="57d71c2a-4257-4890-ab03-672c9a037078"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{employeeId}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="85" y="2" width="120" height="18" uuid="a1a6e55d-6cf7-43d7-80ef-6ab3b65a8b6a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{employeeName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="215" y="2" width="100" height="18" uuid="fa605a22-292f-4b87-8e04-e73972e1b769"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{department}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="325" y="2" width="100" height="18" uuid="2e8f59d6-3379-4032-96b9-3a72e8df1c53"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{position}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="435" y="2" width="60" height="18" uuid="c9aaffed-29dc-4515-aaac-8bf40793ec6f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{kpiScore}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="505" y="2" width="60" height="18" uuid="a3cc4032-3d85-4f8f-9d7d-dcb33b2c0b8a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{appraisalScore}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="575" y="2" width="60" height="18" uuid="7cbad241-5759-4981-8e17-6ceb742de57d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{feedback360Score}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="645" y="2" width="80" height="18" uuid="cefa6bd7-b71a-48c0-9c99-afe7b2e3f696"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pipDisplay}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="735" y="2" width="62" height="18" uuid="8d410c11-177d-4d2f-a660-7ecf43473b97"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{avgScore}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="21" width="802" height="1" forecolor="#E0E0E0" uuid="69eafe37-b070-4139-8b39-d35044aaf070"/>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="25">
+			<line>
+				<reportElement x="0" y="0" width="802" height="1" forecolor="#CCCCCC" uuid="6f1e2572-b679-46f3-a5c6-41722888c194"/>
+			</line>
+			<textField>
+				<reportElement x="600" y="5" width="202" height="15" forecolor="#7F7F7F" uuid="4c5b4996-3099-488d-90a6-95ea6825f5d9"/>
+				<textElement textAlignment="Right">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="5" width="300" height="15" forecolor="#7F7F7F" uuid="71ea23b9-b30f-4d5d-9642-9e7487ca390b"/>
+				<textElement>
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<text><![CDATA[Confidential - ACE Data Systems Ltd.]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

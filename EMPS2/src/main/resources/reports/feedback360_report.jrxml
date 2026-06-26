@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="Feedback360Report"
+              pageWidth="595"
+              pageHeight="842"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="10"
+              bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <parameter name="FORM_NAME" class="java.lang.String"/>
+    <parameter name="EMPLOYEE_NAME" class="java.lang.String"/>
+    <parameter name="EMPLOYEE_ID" class="java.lang.String"/>
+    <parameter name="EMPLOYEE_POSITION" class="java.lang.String"/>
+    <parameter name="EMPLOYEE_DEPT" class="java.lang.String"/>
+    <parameter name="CYCLE_NAME" class="java.lang.String"/>
+    <parameter name="CYCLE_PERIOD" class="java.lang.String"/>
+    <parameter name="TOTAL_SCORE" class="java.lang.String"/>
+    <parameter name="RATING" class="java.lang.String"/>
+    <parameter name="RECOMMENDATION" class="java.lang.String"/>
+    <parameter name="MAX_RATING" class="java.lang.String"/>
+    <parameter name="PROVIDER_BREAKDOWN" class="java.lang.String"/>
+    <parameter name="FEEDBACK_CONTENT" class="java.lang.String"/>
+    <parameter name="RATING_SCALE" class="java.lang.String"/>
+    <parameter name="SCORE_INTERPRETATION" class="java.lang.String"/>
+
+    <title>
+        <band height="60">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="50" backcolor="#044F76"/>
+            </rectangle>
+            <textField>
+                <reportElement x="0" y="8" width="555" height="25"/>
+                <textElement textAlignment="Center">
+                    <font fontName="SansSerif" size="20" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{FORM_NAME}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="33" width="555" height="14"/>
+                <textElement textAlignment="Center">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["ACE Data Systems Ltd."]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <detail>
+        <band height="770" splitType="Stretch">
+
+            <!-- REPORT CONTENT - single text field with all data -->
+            <textField isStretchWithOverflow="true">
+                <reportElement x="0" y="5" width="555" height="760"/>
+                <textElement>
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[
+                    "EMPLOYEE INFORMATION\n" +
+                    "═══════════════════════════════════\n" +
+                    "Name: " + $P{EMPLOYEE_NAME} + "    ID: " + $P{EMPLOYEE_ID} + "\n" +
+                    "Position: " + $P{EMPLOYEE_POSITION} + "\n" +
+                    "Department: " + $P{EMPLOYEE_DEPT} + "\n" +
+                    "Cycle: " + $P{CYCLE_NAME} + "\n" +
+                    "Period: " + $P{CYCLE_PERIOD} + "\n\n" +
+                    "OVERALL SCORE\n" +
+                    "═══════════════════════════════════\n" +
+                    $P{TOTAL_SCORE} + "\n" +
+                    $P{RATING} + "\n" +
+                    $P{RECOMMENDATION} + "\n\n" +
+                    "FEEDBACK PROVIDERS\n" +
+                    "═══════════════════════════════════\n" +
+                    $P{PROVIDER_BREAKDOWN} + "\n\n" +
+                    "═══════════════════════════════════\n" +
+                    $P{FEEDBACK_CONTENT} + "\n\n" +
+                    "RATING SCALE REFERENCE\n" +
+                    "═══════════════════════════════════\n" +
+                    $P{RATING_SCALE} + "\n\n" +
+                    "SCORE INTERPRETATION\n" +
+                    "═══════════════════════════════════\n" +
+                    $P{SCORE_INTERPRETATION}
+                ]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>

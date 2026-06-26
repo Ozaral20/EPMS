@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 6.20.1  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="EmployeePerformanceSummaryReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="70242eda-8f64-4a60-99fc-5f4e71854a47">
+	
+	<!-- Enable HTML tags support for better text alignment in PDF -->
+	<property name="net.sf.jasperreports.export.pdf.tag.html" value="true"/>
+	<property name="net.sf.jasperreports.export.xhtml.tag.html" value="true"/>
+	
+	<parameter name="EMPLOYEE_NAME" class="java.lang.String"/>
+	<parameter name="EMPLOYEE_ID" class="java.lang.String"/>
+	<parameter name="STAFF_NO" class="java.lang.String"/>
+	<parameter name="POSITION" class="java.lang.String"/>
+	<parameter name="DEPARTMENT" class="java.lang.String"/>
+	<parameter name="MANAGER_NAME" class="java.lang.String"/>
+	<parameter name="APPRAISAL_PERIOD" class="java.lang.String"/>
+	<parameter name="CYCLE_NAME" class="java.lang.String"/>
+	<parameter name="TOTAL_KPI_SCORE" class="java.lang.String"/>
+	<parameter name="TOTAL_APPRAISAL_SCORE" class="java.lang.String"/>
+	<parameter name="KPI_TABLE_ROWS" class="java.lang.String"/>
+	<parameter name="APPRAISAL_TABLE_ROWS" class="java.lang.String"/>
+	<parameter name="PIP_SUMMARY" class="java.lang.String"/>
+	<parameter name="F360_SUMMARY_TEXT" class="java.lang.String"/>
+	<parameter name="GENERATED_DATE" class="java.lang.String"/>
+	
+	<title>
+		<band height="60">
+			<rectangle radius="4">
+				<reportElement x="0" y="0" width="555" height="50" forecolor="#044F76" backcolor="#044F76" uuid="0156c923-a2cf-4c45-ab74-8a494b7a7d91"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="8" width="555" height="20" forecolor="#FFFFFF" uuid="9d97f878-b35b-4d2c-a54f-231d7e994fe8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[EMPLOYEE PERFORMANCE SUMMARY REPORT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="28" width="555" height="14" forecolor="#E0E0E0" uuid="c0322508-22a9-4cc4-9071-7bb48a6c1d42"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[ACE Data Systems Ltd. - Performance Management System]]></text>
+			</staticText>
+		</band>
+	</title>
+	
+	<detail>
+		<!-- EMPLOYEE INFORMATION BAND -->
+		<band height="125" splitType="Prevent">
+			<rectangle radius="4">
+				<reportElement x="0" y="0" width="555" height="115" forecolor="#044F76" backcolor="#FFFFFF" uuid="de25b89c-9db7-445d-b8dd-aeaf63267362"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="22" forecolor="#1F4E79" backcolor="#1F4E79" uuid="07e30a51-c3c6-45b8-b526-c460e4d3874e"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="12" y="3" width="200" height="16" forecolor="#FFFFFF" uuid="10ede79b-51a6-42f3-ad71-1062843218f0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[EMPLOYEE INFORMATION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="15" y="28" width="100" height="15" forecolor="#333333" uuid="53b09947-9d84-47ec-9256-320079a0581f"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Employee Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="120" y="28" width="160" height="15" uuid="655e783f-3838-481f-94e8-16aeda0e99e6"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{EMPLOYEE_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="300" y="28" width="90" height="15" forecolor="#333333" uuid="0147df23-e9fc-4781-b2b4-fea5c606f411"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Staff No:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="395" y="28" width="145" height="15" uuid="b3c1c6c8-bd0d-4187-bd70-7c76939c037c"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{STAFF_NO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="50" width="100" height="15" forecolor="#333333" uuid="376f42b9-c445-45da-9dd8-42e9603a8ddf"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Employee ID:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="120" y="50" width="160" height="15" uuid="d88f32d5-4d59-4f36-a1c9-72769203389b"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{EMPLOYEE_ID}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="300" y="50" width="90" height="15" forecolor="#333333" uuid="00390873-09ed-41cd-b414-53d6d661a9b3"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Position:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="395" y="50" width="145" height="15" uuid="7efb7b83-1579-48d1-921f-ec99c2680697"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{POSITION}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="72" width="100" height="15" forecolor="#333333" uuid="5838f3b9-eaca-4fa4-b06a-490062a3c921"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Department:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="120" y="72" width="160" height="15" uuid="9a3b1509-c7c8-4fcf-9e6d-9793529c9332"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{DEPARTMENT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="300" y="72" width="90" height="15" forecolor="#333333" uuid="cc4ce0c2-1975-4c1d-8c9e-7a16c3666f21"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Manager:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="395" y="72" width="145" height="15" uuid="ac956326-6e4b-435a-9777-f7df935129fb"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{MANAGER_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="94" width="100" height="15" forecolor="#333333" uuid="2c4a6e6e-3ea1-4380-a5a3-203a3cdf3f9e"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Appraisal Cycle:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="120" y="94" width="160" height="15" uuid="50f84752-f7fa-4bde-8600-2b7f2dbda68c"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{CYCLE_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="300" y="94" width="90" height="15" forecolor="#333333" uuid="2c380808-c7e9-49ef-8959-ed4aa53d3945"/>
+				<textElement>
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Period:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="395" y="94" width="145" height="15" uuid="57638f6a-be4c-46c2-85ca-cf25e64017a9"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{APPRAISAL_PERIOD}]]></textFieldExpression>
+			</textField>
+		</band>
+		
+		<!-- KPI PERFORMANCE SUMMARY SECTION - Fixed alignment -->
+<band height="150" splitType="Prevent">
+	<rectangle radius="4">
+		<reportElement stretchType="ContainerHeight" x="0" y="0" width="555" height="140" forecolor="#044F76" backcolor="#FFFFFF"/>
+	</rectangle>
+	<rectangle>
+		<reportElement x="0" y="0" width="555" height="22" forecolor="#1F4E79" backcolor="#1F4E79"/>
+	</rectangle>
+	<staticText>
+		<reportElement x="12" y="3" width="250" height="16" forecolor="#FFFFFF"/>
+		<textElement verticalAlignment="Middle">
+			<font fontName="SansSerif" size="9" isBold="true"/>
+		</textElement>
+		<text><![CDATA[KPI PERFORMANCE SUMMARY]]></text>
+	</staticText>
+	
+	<!-- IMPORTANT: Text field must match the rectangle width -->
+	<textField textAdjust="StretchHeight" isStretchWithOverflow="true">
+		<!-- Change x="0" to match rectangle, width="555" to full width -->
+		<reportElement positionType="Float" x="5" y="28" width="545" height="87" uuid="d7104f69-9c7e-4da1-8261-dad647673af3"/>
+		<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+			<font fontName="Monospaced" size="8"/>
+			<paragraph lineSpacing="Single" leftIndent="5" rightIndent="5" spacingBefore="0" spacingAfter="0"/>
+		</textElement>
+		<textFieldExpression><![CDATA["<pre style='margin:0; padding:0; font-family:monospace; font-size:8pt;'>" + $P{KPI_TABLE_ROWS} + "</pre>"]]></textFieldExpression>
+	</textField>
+	
+	<textField>
+		<reportElement positionType="FixRelativeToBottom" x="5" y="118" width="545" height="16" forecolor="#C00000"/>
+		<textElement textAlignment="Right">
+			<font fontName="SansSerif" size="9" isBold="true"/>
+		</textElement>
+		<textFieldExpression><![CDATA["Total KPI Score: " + $P{TOTAL_KPI_SCORE}]]></textFieldExpression>
+	</textField>
+</band>
+		
+		<!-- APPRAISAL SUMMARY SECTION - Clean layout without static headers -->
+		<band height="130" splitType="Prevent">
+			<rectangle radius="4">
+				<reportElement stretchType="ContainerHeight" x="0" y="0" width="555" height="120" forecolor="#044F76" backcolor="#FFFFFF" uuid="3aceb4a8-4b52-4590-8c85-23094a848419"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="22" forecolor="#1F4E79" backcolor="#1F4E79" uuid="0f9bd5e3-5b7b-4220-b4ee-a06e757aabeb"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="12" y="3" width="250" height="16" forecolor="#FFFFFF" uuid="d0dc39cb-9436-4fc8-8384-4a7588b5460e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[APPRAISAL SUMMARY]]></text>
+			</staticText>
+			
+			<!-- Appraisal Table - Full width with HTML pre tag -->
+			<textField textAdjust="StretchHeight" isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="0" y="28" width="555" height="67" uuid="1677b3fa-954c-4a4f-a860-fa2fc7a37ee0"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+					<font fontName="Monospaced" size="8"/>
+					<paragraph lineSpacing="Single" leftIndent="0" rightIndent="0" spacingBefore="0" spacingAfter="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<pre style='margin:0; padding:0;'>" + $P{APPRAISAL_TABLE_ROWS} + "</pre>"]]></textFieldExpression>
+			</textField>
+			
+			<!-- Total Appraisal Score -->
+			<textField>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="98" width="555" height="16" forecolor="#C00000" uuid="20a3c5f5-696c-475d-958a-354869c8afb1"/>
+				<textElement textAlignment="Right">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total Appraisal Score: " + $P{TOTAL_APPRAISAL_SCORE}]]></textFieldExpression>
+			</textField>
+		</band>
+		
+		<!-- PERFORMANCE IMPROVEMENT PLAN SECTION -->
+		<band height="90" splitType="Prevent">
+			<rectangle radius="4">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="555" height="80" forecolor="#044F76" backcolor="#FFFFFF" uuid="c68cd795-2f71-48d9-8c26-64cdcd35c698"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="22" forecolor="#1F4E79" backcolor="#1F4E79" uuid="f90b421a-29dc-445b-a4cd-a60b1c618fd2"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="12" y="3" width="300" height="16" forecolor="#FFFFFF" uuid="d3a1dbd5-f1e7-496b-8a41-92702be0b725"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PERFORMANCE IMPROVEMENT PLAN (PIP)]]></text>
+			</staticText>
+			
+			<textField textAdjust="StretchHeight" isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="0" y="28" width="555" height="45" uuid="4c3a3de6-a9c5-439d-9411-56148e8133e9"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+					<font fontName="Monospaced" size="8.5"/>
+					<paragraph lineSpacing="Single" leftIndent="0" rightIndent="0" spacingBefore="0" spacingAfter="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<pre style='margin:0; padding:0;'>" + $P{PIP_SUMMARY} + "</pre>"]]></textFieldExpression>
+			</textField>
+		</band>
+		
+		<!-- 360 FEEDBACK SUMMARY SECTION -->
+		<band height="90" splitType="Prevent">
+			<rectangle radius="4">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="555" height="80" forecolor="#044F76" backcolor="#FFFFFF" uuid="b510c38b-453d-4909-885d-39ec413c575a"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="22" forecolor="#1F4E79" backcolor="#1F4E79" uuid="fe61b528-f9a2-4c53-aef6-f2cabf9c0986"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="12" y="3" width="300" height="16" forecolor="#FFFFFF" uuid="85f6f4ae-1c3e-409e-bd16-6236feabe199"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[360 FEEDBACK SUMMARY]]></text>
+			</staticText>
+			
+			<textField textAdjust="StretchHeight" isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="0" y="28" width="555" height="45" uuid="4a52bfe2-f158-496b-93da-c3dce65d5d8c"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+					<font fontName="Monospaced" size="8.5"/>
+					<paragraph lineSpacing="Single" leftIndent="0" rightIndent="0" spacingBefore="0" spacingAfter="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<pre style='margin:0; padding:0;'>" + $P{F360_SUMMARY_TEXT} + "</pre>"]]></textFieldExpression>
+			</textField>
+		</band>
+		
+		<!-- FOOTER -->
+		<band height="40" splitType="Prevent">
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" forecolor="#1F4E79" uuid="9330aa35-40cf-4dd9-a6cd-59effb601c79"/>
+			</line>
+			<textField>
+				<reportElement x="0" y="5" width="555" height="14" forecolor="#555555" uuid="95687f2a-7293-4964-abad-af1411d6a236"/>
+				<textElement textAlignment="Center">
+					<font size="8" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Report Generated: " + $P{GENERATED_DATE}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="22" width="555" height="14" forecolor="#7F7F7F" uuid="e186f07b-9e27-4d87-b696-f56a56f8df38"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[* This is a system-generated report. For any discrepancies, please contact the HR department.]]></text>
+			</staticText>
+		</band>
+	</detail>
+	
+	<pageFooter>
+		<band height="20">
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" forecolor="#CCCCCC" uuid="d962be4e-4cba-452d-bcfb-486dccbc33ac"/>
+			</line>
+			<textField>
+				<reportElement x="400" y="3" width="155" height="15" forecolor="#7F7F7F" uuid="a9869117-6021-4d92-b7ad-aa930aafa889"/>
+				<textElement textAlignment="Right">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
